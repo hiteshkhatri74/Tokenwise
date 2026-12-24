@@ -1,9 +1,11 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const { connectDB } = require("./src/config/db");
-
 dotenv.config();
+
+const { connectDB } = require("./src/config/db");
+const reportRoutes = require("./src/routes/reports.routes");
+const workloadRoutes = require("./src/routes/workload.routes");
 
 const app = express();
 
@@ -14,6 +16,10 @@ app.use(
     })
 );
 app.use(express.json());
+
+//API Routes
+app.use("/api/reports", reportRoutes);
+app.use("/api/workloads", workloadRoutes);
 
 // Home route
 app.get("/", (req,res) => {
