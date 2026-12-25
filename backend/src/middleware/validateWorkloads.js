@@ -1,7 +1,8 @@
 const validateWorkloads = (req,res,next) => {
-    const { workloads } = req?.body;
+    // Extract workloads from the request body
+    const { workloads } = req?.body || {};
 
-    // Check workloads array
+    // Ensure at least one workload is provided
     if(!Array.isArray(workloads) || workloads.length === 0){
         return res.status(400).json({
             success : false,
@@ -10,6 +11,7 @@ const validateWorkloads = (req,res,next) => {
         });
     }
 
+    // Allowed task categories
     const validTaskTypes = [
         "chat",
         "classification/extraction",
@@ -19,15 +21,18 @@ const validateWorkloads = (req,res,next) => {
         "agentic/multi-step"
     ];
 
+    // Allowed quality preferences
     const validQualityRequirements = [
         "must stay frontier",
         "good enough is fine",
         "cheapest that works",
     ];
 
+    // Validate each workload individually
     for (let i=0;i<workloads.length;i++){
         const workload = workloads[i];
 
+        // Validate provider name
         if(!workload.provider || typeof workload.provider !== "string"){
             return res.status(400).json({
                 success : false,
@@ -36,6 +41,7 @@ const validateWorkloads = (req,res,next) => {
             });
         }
 
+        // Validate model name
         if(!workload.model || typeof workload.model !== "string"){
             return res.status(400).json({
                 success : false,
@@ -44,6 +50,7 @@ const validateWorkloads = (req,res,next) => {
             });
         }
 
+        // Validate monthly request count
         if(!Number.isInteger(workload.monthlyRequests) || workload.monthlyRequests <= 0){
             return res.status(400).json({
                 success : false,
@@ -52,6 +59,7 @@ const validateWorkloads = (req,res,next) => {
             });
         }
 
+        // Validate average input tokens
         if(!Number.isInteger(workload.avgInputTokens) || workload.avgInputTokens < 0){
             return res.status(400).json({
                 success : false,
@@ -60,6 +68,7 @@ const validateWorkloads = (req,res,next) => {
             });
         }
 
+        // Validate average output tokens
         if(!Number.isInteger(workload.avgOutputTokens) || workload.avgOutputTokens < 0){
             return res.status(400).json({
                 success : false,
@@ -68,6 +77,7 @@ const validateWorkloads = (req,res,next) => {
             });
         }
 
+        // Validate task type
         if(!validTaskTypes.includes(workload.taskType)){
             return res.status(400).json({
                 success : false,
@@ -76,6 +86,7 @@ const validateWorkloads = (req,res,next) => {
             });
         }
 
+        // Validate quality requirement
         if(!validQualityRequirements.includes(workload.qualityRequirement)){
             return res.status(400).json({
                 success : false,
@@ -86,6 +97,7 @@ const validateWorkloads = (req,res,next) => {
 
         const prefixShare = workload.repeatedPrefixShare ?? 0;
 
+        // Ensure repeated prefix share is between 0 and 100
         if(typeof prefixShare !== "number" || prefixShare < 0 || prefixShare > 100){
             return res.status(400).json({
                 success : false,
@@ -94,6 +106,7 @@ const validateWorkloads = (req,res,next) => {
             });
         }
 
+        // Validate batch eligibility
         if(workload.canWait24h !== undefined && typeof workload.canWait24h !== "boolean"){
             return res.status(400).json({
                 success : false,

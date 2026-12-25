@@ -1,9 +1,11 @@
 const { parseWorkloadDescription } = require("../services/workloadParser");
 
+// Handles AI-based workload description parsing requests from the frontend
 const parseWorkload = async (req, res) => {
     try {
         const { description } = req.body;
 
+        // Validate that non-empty string description is provided
         if(!description || typeof description !== "string"){
             return res.status(400).json({
                 success : false,
@@ -12,6 +14,7 @@ const parseWorkload = async (req, res) => {
             });
         }
 
+        // Send the description to the AI parser to convert it into structured workload data.
         const result = await parseWorkloadDescription(description);
 
         return res.status(200).json({

@@ -3,42 +3,29 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 dotenv.config();
 
+const { apiLimiter } = require("./src/middleware/rateLimiter");
 const { connectDB } = require("./src/config/db");
 const reportRoutes = require("./src/routes/reports.routes");
 const workloadRoutes = require("./src/routes/workload.routes");
+const leadsRoutes = require("./src/routes/leads.routes");
 
 const app = express();
 
 // Middlewares
-app.use(
-    cors({
-        origin: "http://localhost:3000",
+
+// configure CORS for frontend access
+app.use(cors({
+        origin: process.env.FRONTEND_URL,
+        credentials: true 
     })
 );
 app.use(express.json());
+app.use(apiLimiter);
 
 //API Routes
 app.use("/api/reports", reportRoutes);
 app.use("/api/workloads", workloadRoutes);
-
-// Home route
-app.get("/", (req,res) => {
-    res.status(200).json({
-        success : true,
-        error : false,
-        message : "Tokenwise Backend is running!"
-    });
-});
-
-// Health check route
-app.get("/api/health", (req,res) => {
-    res.status(200).json({
-        success : true,
-        error : false,
-        message : "Server is healthy",
-        timestamp : new Date().toISOString()
-    });
-})
+app.use("/api/leads", leadsRoutes);
 
 // Server
 const PORT = process.env.PORT || 5000;

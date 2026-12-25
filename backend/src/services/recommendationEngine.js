@@ -27,6 +27,7 @@ const supportsTask = (model, taskType) => {
 
 // Check model quality based on user's requirement.
 const meetsQualityRequirement = (model, qualityRequirement) => {
+  // Match the user's quality preference with teh model's quality tier
   switch (qualityRequirement) {
     case "must stay frontier":
       return model.qualityTier === "frontier";
@@ -42,6 +43,7 @@ const meetsQualityRequirement = (model, qualityRequirement) => {
   }
 };
 
+// Generate model recommendations based on workload details and user preferences.
 const getRecommendedModels = (workload) => {
   const {
     taskType,
@@ -89,68 +91,8 @@ const getRecommendedModels = (workload) => {
   return {
     recommendations: recommendations.slice(0, 3),
     totalSuitableModels: recommendations.length,
-    message:
-      recommendations.length === 0
-        ? "No suitable models found for this workload"
-        : "Recommendations generated successfully",
+    message: recommendations.length === 0 ? "No suitable models found for this workload" : "Recommendations generated successfully",
   };
 };
 
-module.exports = {
-  getRecommendedModels,
-};
-
-
-// const { calculateMonthlyCost } = require("./costCalculator");
-// const modelCatalog = require("./modelCatalog");
-
-// const getRecommendedModels = (workload) => {
-//     const {
-//         taskType,
-//         qualityRequirement,
-//         monthlyRequests,
-//         avgInputTokens,
-//         avgOutputTokens,
-//     } = workload;
-
-//     // Find models suitable for this task and quality level
-//     const suitableModels = modelCatalog.filter((model) => {
-//         const supportsTask = model.taskTypes?.includes(taskType);
-
-//         const meetsQuality = qualityRequirement === "must stay frontier" 
-//                                 ? model.qualityTier === "frontier"
-//                                 : qualityRequirement === "good enough is fine"
-//                                 ? ["frontier", "balanced", "budget"].includes(model.qualityTier)
-//                                 : ["frontier", "balanced", "budget"].includes(model.qualityTier);
-        
-//         return supportsTask && meetsQuality;
-//     });
-
-//     // Calculate cost for every suitable model
-//     const recommendations = suitableModels.map((model) => {
-//         const cost = calculateMonthlyCost({
-//             provider: model.provider,
-//             model: model.model,
-//             monthlyRequests,
-//             avgInputTokens,
-//             avgOutputTokens
-//         });
-
-//         return {
-//             provider : model.provider,
-//             model : model.model,
-//             qualityTier : model.qualityTier,
-//             monthlyCost : cost.totalCost
-//         };
-//     });
-
-//     // Cheapest model first
-//     recommendations.sort((a,b) => a.monthlyCost - b.monthlyCost);
-
-//     return {
-//         recommendations: recommendations.slice(0.3),
-//         message: recommendations.length === 0 ? "No suitable models found" : "Recommendations generated successfully",
-//     };
-// };
-
-// module.exports = { getRecommendedModels };
+module.exports = { getRecommendedModels };

@@ -122,3 +122,19 @@ test("does not double count cached and normal input tokens", () => {
     result.totalCost
   );
 });
+
+test("applies 20 percent committed capacity discount", () => {
+  const result = calculateMonthlyCost({
+    provider: "OpenAI",
+    model: "gpt-6.3-astra",
+    monthlyRequests: 10000,
+    avgInputTokens: 1000,
+    avgOutputTokens: 500,
+    committedCapacityEligible: true,
+  });
+
+  const expectedCost = (result.inputCost + result.cachedInputCost + result.outputCost) * 0.8;
+
+  assert.equal(result.appliedDiscount, "committed_capacity");
+  assert.equal(result.totalCost, Number(expectedCost.toFixed(4)));
+});
