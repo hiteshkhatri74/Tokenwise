@@ -8,7 +8,7 @@ const optimizeWorkload = (workload) => {
     // Disable batch pricing and committed capacity to establish the baseline cost.
     const current = calculateMonthlyCost({
         ...workload,
-        batchEligible: false,
+        batchEligibleShare:0,
         committedCapacityEligible: false,
     });
 
@@ -29,12 +29,12 @@ const optimizeWorkload = (workload) => {
     const cheapestModel = recommendations.recommendations[0];
 
     // 3. Calculate the monthly cost using the recommended alternative model.
-    // Apply batch pricing if the workload can wait up to 24 hours.
+    // Apply batch pricing only to the percentage of requests eligible for batch perocessing.
     const optimized = calculateMonthlyCost({
         ...workload,
         provider: cheapestModel.provider,
         model: cheapestModel.model,
-        batchEligible: workload.canWait24h,
+        batchEligibleShare: workload.batchEligibleShare ?? 0,
         committedCapacityEligible: false,
     });
 

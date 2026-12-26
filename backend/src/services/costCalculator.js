@@ -1,7 +1,16 @@
 const modelCatalog = require("./modelCatalog");
 
 // Calculates the estimated monthly API cost for a given workload
-const calculateMonthlyCost = ({ provider, model, monthlyRequests, avgInputTokens, avgOutputTokens, repeatedPrefixShare = 0, batchEligible = false, committedCapacityEligible = false }) => {
+const calculateMonthlyCost = ({ 
+    provider, 
+    model, 
+    monthlyRequests, 
+    avgInputTokens, 
+    avgOutputTokens, 
+    repeatedPrefixShare = 0, 
+    batchEligibleShare = 0, 
+    committedCapacityEligible = false 
+}) => {
 
     // Find the selected model and its pricing details in the model catalog.
     const selectedModel = modelCatalog.find((item) => item.provider === provider && item.model === model);
@@ -37,8 +46,8 @@ const calculateMonthlyCost = ({ provider, model, monthlyRequests, avgInputTokens
     let appliedDiscount = "none";
 
     // Batch pricing: apply only when the catalog contains a verified batch discount.
-    if(batchEligible && selectedModel.batchDiscount != null){
-        totalCost *= 1 - selectedModel.batchDiscount;
+    if(batchEligibleShare > 0 && selectedModel.batchDiscount != null){
+        totalCost -= totalCost * (batchEligibleShare / 100) * selectedModel.batchDiscount;
         appliedDiscount = "batch";
     }
     // If batch pricing is nor applied, check whether committed capacity is eligible.

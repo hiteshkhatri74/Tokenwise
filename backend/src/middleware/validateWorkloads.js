@@ -33,7 +33,7 @@ const validateWorkloads = (req,res,next) => {
         const workload = workloads[i];
 
         // Validate provider name
-        if(!workload.provider || typeof workload.provider !== "string"){
+        if(!workload.provider.trim() || typeof workload.provider !== "string"){
             return res.status(400).json({
                 success : false,
                 error : true,
@@ -42,7 +42,7 @@ const validateWorkloads = (req,res,next) => {
         }
 
         // Validate model name
-        if(!workload.model || typeof workload.model !== "string"){
+        if(!workload.model.trim() || typeof workload.model !== "string"){
             return res.status(400).json({
                 success : false,
                 error : true,
@@ -98,7 +98,7 @@ const validateWorkloads = (req,res,next) => {
         const prefixShare = workload.repeatedPrefixShare ?? 0;
 
         // Ensure repeated prefix share is between 0 and 100
-        if(typeof prefixShare !== "number" || prefixShare < 0 || prefixShare > 100){
+        if(typeof prefixShare !== "number" || !Number.isFinite(prefixShare) || prefixShare < 0 || prefixShare > 100){
             return res.status(400).json({
                 success : false,
                 error : true,
@@ -106,14 +106,17 @@ const validateWorkloads = (req,res,next) => {
             });
         }
 
+        const batchEligibleShare = workload.batchEligibleShare ?? 0;
+
         // Validate batch eligibility
-        if(workload.canWait24h !== undefined && typeof workload.canWait24h !== "boolean"){
+        if(typeof batchEligibleShare !== 'number' || !Number.isFinite(batchEligibleShare) || batchEligibleShare < 0 || batchEligibleShare > 100){
             return res.status(400).json({
-                success : false,
-                error : true,
-                message : `Workload ${i+1}: canWait24h must be true or false`
+                success: false,
+                error: true,
+                message: `Workload ${i+1}:Batch EligibleS hare must be a number between 0 and 100`,
             });
         }
+        
     }
 
     next();

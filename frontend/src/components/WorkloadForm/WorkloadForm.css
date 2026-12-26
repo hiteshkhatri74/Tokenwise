@@ -1,0 +1,188 @@
+.workload-section {
+    padding: 90px 8%;
+    background: #f8f9ff;
+}
+
+.workload-heading {
+    max-width: 650px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.workload-heading h2 {
+    margin: 15px 0;
+    color: #171717;
+    font-size: 36px;
+    letter-spacing: -1px;
+}
+
+.workload-heading p {
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.workload-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.workload-card {
+    margin-bottom: 24px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.workload-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.workload-card-header h3{
+    color: #222222;
+    font-size: 20px;
+}
+
+.remove-workload {
+    padding: 8px 13px;
+    color: #dc3545;
+    background: #fff1f2;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #444444;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    height: 45px;
+    padding: 0 12px;
+    color: #333333;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: #635bff;
+    box-shadow: 0 0 0 3px rgba(99,91,255,0.1);
+}
+
+.add-workload-button {
+    width: 100%;
+    padding: 15px;
+    color: #635bff;
+    background: #ffffff;
+    border: 1px dashed #635bff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-workload-button:hover {
+    background: #f0efff;
+}
+
+.batch-share-field {
+    margin-top: 20px;
+    max-width: 520px;
+    width: 100%;
+}
+
+.batch-share-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #444444;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.batch-share-field input {
+    width: 100%;
+    height: 45px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    color: #333333;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.batch-share-field input:focus {
+    border-color: #635bff;
+    box-shadow: 0 0 0 3px rgba(99,91,255,0.1);
+}
+
+.calculate-button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 15px;
+    color: #ffffff;
+    background: #635bff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.calculate-button:hover{
+    background: #5048e5;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+@media (max-width: 600px){
+    .workload-section {
+        padding: 65px 5%;
+    }
+
+    .workload-heading h2{
+        font-size: 28px;
+    }
+
+    .workload-card {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .batch-share-field {
+        max-width: 100%;
+    }
+}

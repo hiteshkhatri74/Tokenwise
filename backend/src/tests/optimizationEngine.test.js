@@ -12,7 +12,7 @@ const sampleWorkload = {
     avgInputTokens: 1000,
     avgOutputTokens: 500,
     repeatedPrefixShare: 0,
-    canWait24h: false
+    batchEligibleShare: 0
 };
 
 test("calculates current and optimized costs", () => {
@@ -36,4 +36,15 @@ test("returns an optimization message", () => {
     const result = optimizeWorkload(sampleWorkload);
 
     assert.ok(result.message);
+});
+
+test("handles batch eligible percentage in optimization", () => {
+    const result = optimizeWorkload({
+        ...sampleWorkload,
+        batchEligibleShare: 30
+    });
+
+    assert.ok(result.currentCost >= 0);
+    assert.ok(result.optimizedCost >= 0);
+    assert.ok(result.monthlySavings >= 0);
 });

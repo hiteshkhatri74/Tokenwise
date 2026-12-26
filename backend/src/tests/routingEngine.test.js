@@ -10,7 +10,7 @@ const sampleWorkload = {
     avgInputTokens: 1000,
     avgOutputTokens: 500,
     repeatedPrefixShare: 0,
-    canWait24h: false,
+    batchEligibleShare: 0,
 }
 
 test("calculates routing cost successfully", () => {
@@ -30,6 +30,6 @@ test("uses the requested routing precentage", () => {
 test("rejects invalid routing percentages", () => {
     assert.throws(
         () => calculateRoutingCost(sampleWorkload, 120),
-        / Routing split must be between 0 and 100/
+        /Routing split must be between 0 and 100/
     );
 });

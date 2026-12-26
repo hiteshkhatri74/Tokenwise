@@ -1,0 +1,32 @@
+.footer {
+    padding: 45px 8%;
+    background: #171725;
+    color: #ffffff;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.footer-logo span {
+    color: #817aff;
+}
+
+.footer-content p {
+    margin: 12px 0 25px;
+    color: #b5b5c2;
+    font-size: 14px;
+}
+
+.footer-copyright {
+    color: #888897;
+    font-size: 12px;
+}

@@ -73,10 +73,11 @@ test("applies batch discount correctly", () => {
   const result = calculateMonthlyCost({
     ...sampleWorkload,
     repeatedPrefixShare: 20,
-    batchEligible: true,
+    batchEligibleShare: 30,
   });
 
-  assert.equal(result.totalCost, 132.4);
+  assert.equal(result.appliedDiscount, "batch");
+  assert.equal(result.totalCost, 225.08);
 });
 
 // Test 4: Zero tokens
@@ -137,4 +138,15 @@ test("applies 20 percent committed capacity discount", () => {
 
   assert.equal(result.appliedDiscount, "committed_capacity");
   assert.equal(result.totalCost, Number(expectedCost.toFixed(4)));
+});
+
+// Test: No batch discount when eligibility is zero
+test("does not apply batch discount when eligibility is zero", () => {
+  const result = calculateMonthlyCost({
+    ...sampleWorkload,
+    batchEligibleShare: 0,
+  });
+
+  assert.equal(result.totalCost, 280);
+  assert.equal(result.appliedDiscount, "none");
 });

@@ -11,7 +11,7 @@ const sampleWorkload = {
     avgInputTokens: 1000,
     avgOutputTokens: 500,
     repeatedPrefixShare: 0,
-    canWait24h: false
+    batchEligibleShare: 0
 }
 
 // Test 1: Recommendations should be generated
@@ -69,4 +69,18 @@ test("returns empty recommendations for unsupported task", () => {
 
     assert.equal(result.recommendations.length, 0);
     assert.equal(result.message, "No suitable models found for this workload");
+});
+
+// Test 7: Recommendations handle batch eligible percentage
+test("calculates recommendations with batch eligible percentage", () => {
+    const result = getRecommendedModels({
+        ...sampleWorkload,
+        batchEligibleShare: 30
+    });
+
+    assert.ok(result.recommendations.length > 0);
+
+    for(const model of result.recommendations){
+        assert.ok(model.monthlyCost >= 0);
+    }
 });

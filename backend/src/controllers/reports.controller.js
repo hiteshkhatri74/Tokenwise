@@ -67,7 +67,7 @@ const createReport = async (req, res) => {
                 taskType,
                 qualityRequirement,
                 repeatedPrefixShare = 0,
-                canWait24h = false,
+                batchEligibleShare = 0,
             } = workload;
 
             await client.query(`
@@ -81,7 +81,7 @@ const createReport = async (req, res) => {
                 task_type,
                 quality_requirement,
                 repeated_prefix_share,
-                can_wait_24h
+                batch_eligible_share
                 )
                 VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
                 [
@@ -94,7 +94,7 @@ const createReport = async (req, res) => {
                   taskType,
                   qualityRequirement,
                   repeatedPrefixShare,
-                  canWait24h,
+                  batchEligibleShare,
                 ]
             );
         }
@@ -180,7 +180,7 @@ const getSharedReport = async (req, res) => {
                 task_type,
                 quality_requirement,
                 repeated_prefix_share,
-                can_wait_24h
+                batch_eligible_share
             FROM workloads
             WHERE report_id = $1`,
             [report.id]

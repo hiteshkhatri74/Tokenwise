@@ -52,7 +52,7 @@ const getRecommendedModels = (workload) => {
     avgInputTokens,
     avgOutputTokens,
     repeatedPrefixShare = 0,
-    canWait24h = false,
+    batchEligibleShare = 0,
   } = workload;
 
   // Find models that support the task and quality requirement.
@@ -72,7 +72,7 @@ const getRecommendedModels = (workload) => {
       avgInputTokens,
       avgOutputTokens,
       repeatedPrefixShare,
-      batchEligible: canWait24h,
+      batchEligibleShare,
     });
 
     return {

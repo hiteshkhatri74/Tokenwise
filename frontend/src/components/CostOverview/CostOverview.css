@@ -1,0 +1,80 @@
+.cost-overview {
+    display: flex;
+    justify-content: center;
+    padding: 50px 8%;
+    background: #f8f9ff;
+}
+
+.cost-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.06);
+}
+
+.cost-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.cost-card-header h3 {
+    margin: 0;
+    color: #222222;
+    font-size: 18px;
+}
+
+.demo-badge {
+    padding: 5px 10px;
+    color: #777777;
+    background: #f1f1f1;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.cost-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 0;
+    border-bottom: 1px solid #eeeeee;
+    color: #666666;
+    font-size: 14px;
+}
+
+.cost-item strong {
+    color: #222222;
+    font-size: 19px;
+}
+
+.cost-item .optimized-cost {
+    color: #16a36a;
+}
+
+.savings-box {
+    margin-top: 24px;
+    padding: 22px;
+    background: #f0fbf5;
+    border-radius: 10px;
+}
+
+.savings-box p{
+    margin: 0;
+    color: #46745b;
+    font-size: 13px;
+}
+
+.savings-box h2{
+    margin: 10px 0;
+    color: #138653;
+    font-size: 34px;
+}
+
+.savings-box span {
+    color: #46745b;
+    font-size: 12px;
+}

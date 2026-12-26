@@ -7,7 +7,7 @@ const result = calculateMonthlyCost({
     avgInputTokens: 1000,
     avgOutputTokens: 500,
     repeatedPrefixShare: 20,
-    batchEligible: false,
+    batchEligibleShare: 20,
 });
 
 console.log(result);

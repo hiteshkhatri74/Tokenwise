@@ -9,11 +9,11 @@ const ai = new GoogleGenAI({
 // Define task types that allowed in the workload data
 const taskTypes = [
     "chat",
-    "classification",
+    "classification/extraction",
     "summarization",
-    "code_generation",
-    "rag",
-    "agentic",
+    "code generation",
+    "RAG/Q&A",
+    "agentic/multi-step",
 ];
 
 // Define the quality requirements that users can select for workloads.
@@ -35,7 +35,7 @@ const workloadSchema = z.object({
             taskType: z.enum(taskTypes),
             qualityRequirement: z.enum(qualityRequirements),
             repeatedPrefixShare: z.number().min(0).max(100),
-            canWait24h: z.boolean(),
+            batchEligibleShare: z.number().min(0).max(100),
             inferredFields: z.array(z.string()),
         })
     ).min(1),
@@ -65,8 +65,8 @@ const parseWorkloadDescription = async (description) => {
                        "avgOutputTokens": 500,
                        "taskType": "chat",
                        "qualityRequirement": "cheapest that works",
-                       "repeatedPrefixShare": 0,
-                       "canWait24h": false,
+                       "repeatedPrefixShare": 20,
+                       "batchEligibleShare": 30,
                        "inferredFields": []
                       }
                     ]
@@ -81,9 +81,13 @@ const parseWorkloadDescription = async (description) => {
                 6. Default taskType to chat if unclear.
                 7. Default qualityRequirement to good enough is fine.
                 8. Default repeatedPrefixShare to 0.
-                9. Default canWait24h to false.
+                9. Default batchEligibleShare to 0.
                10. Mark every estimated or defaulted field in inferredFields.
                11. Return JSON only.
+               12. repeatedPrefixShare and batchEligibleShare must always be percentages from 0 to 100.
+               13. If the user says 20%, return 20, never 0.2.
+               14. If the user says 30%, return 30, never 0.3.
+               15. Never convert percentages into decimal fractions.
 
                User description:
                ${description}
