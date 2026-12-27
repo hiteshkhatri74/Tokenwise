@@ -186,18 +186,36 @@ const getSharedReport = async (req, res) => {
             [report.id]
         );
 
+        const normalizedWorkloads = workloadsResult.rows.map((workload) => ({
+              provider: workload.provider,
+              model: workload.model,
+              monthlyRequests: Number(workload.monthly_requests),
+              avgInputTokens: Number(workload.avg_input_tokens),
+              avgOutputTokens: Number(workload.avg_output_tokens),
+              taskType: workload.task_type,
+              qualityRequirement: workload.quality_requirement,
+              repeatedPrefixShare: Number(workload.repeated_prefix_share),
+              batchEligibleShare: Number(workload.batch_eligible_share),
+        }));
+
+        const workloadResults = normalizedWorkloads.map((workload) =>
+             optimizeWorkload(workload)
+        );
+
         return res.status(200).json({
             success : true,
             error : false,
             data : {
                 report : {
+                    reportId: report.id,
                     currentMonthlyCost : Number(report.current_monthly_cost),
                     optimizedMonthlyCost : Number(report.optimized_monthly_cost),
                     monthlySavings: Number(report.monthly_savings),
                     annualSavings : Number(report.annual_savings),
                     createdAt : report.created_at
                 },
-                workloads : workloadsResult.rows
+                workloads : workloadsResult.rows,
+                workloadResults
             }
         });
     }

@@ -44,15 +44,19 @@ const calculateMonthlyCost = ({
 
     // Apply one discount at a time to avoid double counting.
     let appliedDiscount = "none";
+    let batchSavings = 0;
+    let committedCapacitySavings = 0;
 
     // Batch pricing: apply only when the catalog contains a verified batch discount.
     if(batchEligibleShare > 0 && selectedModel.batchDiscount != null){
-        totalCost -= totalCost * (batchEligibleShare / 100) * selectedModel.batchDiscount;
+        batchSavings = totalCost * (batchEligibleShare / 100) * selectedModel.batchDiscount;
+        totalCost -= batchSavings;
         appliedDiscount = "batch";
     }
     // If batch pricing is nor applied, check whether committed capacity is eligible.
     else if(committedCapacityEligible){
-        totalCost *= 0.80;
+        committedCapacitySavings = totalCost * 0.20;
+        totalCost -= committedCapacitySavings;
         appliedDiscount = "committed_capacity";
     }
 
@@ -70,6 +74,8 @@ const calculateMonthlyCost = ({
         outputCost: Number(outputCost.toFixed(4)),
         totalCost: Number(totalCost.toFixed(4)),
         appliedDiscount,
+        batchSavings: Number(batchSavings.toFixed(4)),
+        committedCapacitySavings: Number(committedCapacitySavings.toFixed(4)),
     };
 };
 

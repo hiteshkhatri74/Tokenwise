@@ -24,6 +24,10 @@ const calculateRoutingCost = (workload, routingSplit = 70) => {
     const primaryModel = result.recommendations[0];
     const secondaryModel = result.recommendations[1];
 
+    // Convert the model's routing percentage into a decimal share
+    const primaryShare = routingSplit / 100;
+    const secondaryShare = 1 - primaryShare;
+
     // Calculate the monthly cost of processing the entire workload
     const primaryCost = calculateMonthlyCost({
         ...workload,
@@ -37,20 +41,24 @@ const calculateRoutingCost = (workload, routingSplit = 70) => {
         model: secondaryModel.model
     });
 
-    // Convert the model's routing percentage into a decimal share
-    const primaryShare = routingSplit / 100;
-    const secondaryShare = 1- primaryShare;
+     // Apply routing percentages to each model's estimated cost.
+    const primaryMonthlyCost = primaryCost.totalCost * primaryShare;
+    const secondaryMonthlyCost = secondaryCost.totalCost * secondaryShare;
 
     // Calculate the combined monthly cost based on each model's assigned share
-    const monthlyCost = primaryCost.totalCost * primaryShare + secondaryCost.totalCost * secondaryShare;
+    const monthlyCost = primaryMonthlyCost + secondaryMonthlyCost;
 
     return {
         routingApplied: true,
         primaryModel: primaryModel.model,
         secondaryModel: secondaryModel.model,
+        primaryProvider: primaryModel.provider,
+        secondaryProvider: secondaryModel.provider,
         primaryShare: routingSplit,
         secondaryShare: 100-routingSplit,
-        monthlyCost: Number(monthlyCost.toFixed(2))
+        primaryMonthlyCost: Number(primaryMonthlyCost.toFixed(4)),
+        secondaryMonthlyCost: Number(secondaryMonthlyCost.toFixed(4)),
+        monthlyCost: Number(monthlyCost.toFixed(4))
     };
 }
 

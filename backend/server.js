@@ -11,6 +11,7 @@ const leadsRoutes = require("./src/routes/leads.routes");
 const modelRoutes = require("./src/routes/models.routes");
 
 const app = express();
+app.set("trust proxy", 1);
 
 // Middlewares
 
