@@ -176,7 +176,7 @@ Add at least three screenshots of the deployed application:
 2. Workload input and AI intake
 3. Cost optimization results and lead capture
 
-**Demo video:**
+**Demo video:** https://drive.google.com/file/d/1a2R1izCZszsXrLFIQfqTYvqbMoshMPMM/view?usp=sharing
 
 <img width="1904" height="904" alt="Screenshot (1039)" src="https://github.com/user-attachments/assets/d590502e-9153-4c5d-aa24-5b38ce5df66a" />
 <img width="1894" height="902" alt="Screenshot (1040)" src="https://github.com/user-attachments/assets/24aed0be-1ccf-427c-88ec-f6b24a34137f" />
