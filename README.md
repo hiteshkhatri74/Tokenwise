@@ -164,7 +164,7 @@ The development test run previously completed with 27 passing tests. Re-run the 
 
 ## Deployment
 
-**Live application:** [ADD LIVE DEPLOYMENT URL]
+**Live application:** https://tokenwise-app-fawn.vercel.app/
 
 **GitHub repository:** https://github.com/hiteshkhatri74/Tokenwise
 
@@ -176,7 +176,7 @@ Add at least three screenshots of the deployed application:
 2. Workload input and AI intake
 3. Cost optimization results and lead capture
 
-**Demo video:** [ADD DEMO VIDEO URL]
+**Demo video:**
 
 ## Limitations
 
