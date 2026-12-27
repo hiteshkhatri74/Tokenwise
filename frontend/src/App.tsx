@@ -6,6 +6,7 @@ import Features from './components/Features/Features';
 import Footer from './components/Footer/Footer';
 import WorkloadForm from './components/WorkloadForm/WorkloadForm';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Results from './components/Results/Results';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
            />
 
            <Route path='/analyze' element={<WorkloadForm />} />
+           <Route path='/results/:shareToken' element={<Results />} />
         </Routes>
         
       <Footer />

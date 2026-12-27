@@ -1,37 +1,64 @@
-# Model Tiers
+# Model Quality Tiers – TokenWise
 
-This document explains how models are grouped for TokenWise recommendations.
+## Purpose
 
-## 1. Flagship
+TokenWise filters candidate models according to the user's task type and quality requirement.
 
-Flagship models are intended for demanding workloads where high
-reasoning capability and output quality are important.
+A model's price alone does not establish that it is suitable for a workload. Model recommendations require quality evidence and must account for task-specific trade-offs.
 
-Examples:
-- OpenAI GPT-6.3 Astra
-- Anthropic Claude Opus 5.6
+## Quality Tier Definitions
 
-## 2. Mid-tier
+| Tier | Meaning |
+|---|---|
+| Frontier | Intended for workloads requiring strong reasoning, complex instruction following, or high output quality |
+| Balanced | Intended for general-purpose workloads where cost and quality both matter |
+| Small | Intended for simpler workloads where low cost and latency are important |
 
-Mid-tier models are intended to balance quality, latency, and cost.
+## Supported Task Types
 
-Examples:
-- OpenAI GPT-6.2 Sol
-- Anthropic Claude Sonnet 5.6
+TokenWise uses the following task types:
 
-## 3. Small / Budget
+- `chat`
+- `classification/extraction`
+- `summarization`
+- `code generation`
+- `RAG/Q&A`
+- `agentic/multi-step`
 
-Small models are intended for simpler workloads where lower cost
-is more important than maximum capability.
+## Quality Requirements
 
-Examples:
-- OpenAI GPT-6 Luna
+The workload form supports these exact requirements:
 
-## Important Notes
+- `must stay frontier`
+- `good enough is fine`
+- `cheapest that works`
 
-- Tier placement is a working classification, not a universal benchmark ranking.
-- Model suitability must be evaluated separately for each task.
-- A cheaper model should not be recommended for a task unless it meets
-  the workload's quality requirement.
-- Pricing is stored in USD per 1 million tokens.
-- Pricing must be checked against official provider documentation.
+## Recommendation Approach
+
+1. Read the workload's task type and quality requirement.
+2. Filter the model catalog for compatible task types.
+3. Filter models according to the configured quality tier.
+4. Calculate estimated monthly cost for the eligible models.
+5. Sort suitable recommendations by estimated cost.
+6. Return the top three model options.
+
+## Evidence and Limitations
+
+Model quality is task-dependent. A model that performs well in summarization may not perform equally well in code generation or multi-step reasoning.
+
+Recommended evidence sources for tier placement include:
+
+- Provider model documentation.
+- Public benchmark results.
+- Artificial Analysis: https://artificialanalysis.ai/
+- LMSYS Chatbot Arena: https://lmarena.ai/
+- SWE-bench: https://www.swebench.com/
+
+A source must be selected for each model and task-type placement before claiming that a quality tier is benchmark-verified.
+
+## Important Limitations
+
+- Quality tiers are estimates, not guarantees of equivalent output quality.
+- The current recommendation engine uses catalog metadata and configured rules.
+- No independent benchmark evaluation has been performed by TokenWise.
+- Recommendations should be validated with representative prompts before production use.

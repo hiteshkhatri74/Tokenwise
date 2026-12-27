@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import './WorkloadForm.css';
+import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../../config/api';
 
 interface Workload {
     id: number;
@@ -12,6 +14,7 @@ interface Workload {
     qualityRequirement: string;
     repeatedPrefixShare: string;
     batchEligibleShare: string;
+    inferredFields: string[];
 }
 
 interface Model {
@@ -33,9 +36,14 @@ const createWorkload = (id: number):Workload => ({
     qualityRequirement: 'good enough is fine',
     repeatedPrefixShare: '0',
     batchEligibleShare: '0',
+    inferredFields: [],
 });
 
 const WorkloadForm = () => {
+    const navigate = useNavigate();
+    const [isCalculating, setIsCalculating] = useState(false);
+    const [apiError, setApiError] = useState('');
+
     const [workloads, setWorkloads] = useState<Workload[]>(() => {
         try {
             const savedWorkloads = localStorage.getItem('tokenwise_workloads');
@@ -51,10 +59,75 @@ const WorkloadForm = () => {
     const [modelsLoading, setModelsLoading] = useState(true);
     const [modelsError, setModelsError] = useState('');
 
+    const [description, setDescription] = useState('');
+    const [isParsing, setIsParsing] = useState(false);
+    const [parseError, setParseError] = useState('');
+
+    const handleParseWorkload = async () => {
+    if (!description.trim()) {
+        setParseError('Please describe your AI workload.');
+        return;
+    }
+
+    setIsParsing(true);
+    setParseError('');
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/workloads/parse`,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ description }),
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || 'Unable to parse workload.'
+            );
+        }
+
+        const parsedWorkloads = result.data?.workloads;
+
+        if (!Array.isArray(parsedWorkloads) || parsedWorkloads.length === 0) {
+            throw new Error('No workloads were extracted.');
+        }
+
+        setWorkloads(
+            parsedWorkloads.map((item: any, index: number) => ({
+                id: Date.now() + index,
+                provider: item.provider ?? '',
+                model: item.model ?? '',
+                monthlyRequests: String(item.monthlyRequests),
+                avgInputTokens: String(item.avgInputTokens),
+                avgOutputTokens: String(item.avgOutputTokens),
+                taskType: item.taskType,
+                qualityRequirement: item.qualityRequirement,
+                repeatedPrefixShare: String(item.repeatedPrefixShare),
+                batchEligibleShare: String(item.batchEligibleShare),
+                inferredFields: item.inferredFields ?? [],
+            }))
+            );
+         } catch (error) {
+               setParseError(
+                 error instanceof Error
+                    ? error.message
+                    : 'AI parsing failed. Please use the manual form.'
+                 );
+           } finally {
+          setIsParsing(false);
+         }
+        };
+
     useEffect(() => {
         const fetchModels = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/models');
+                const response = await fetch(`${API_BASE_URL}/api/models`);
 
                 if(!response.ok){
                     throw new Error('Failed to fetch models');
@@ -125,16 +198,53 @@ const WorkloadForm = () => {
         setWorkloads((previous) => previous.map((workload) => workload.id === id ? {...workload, [field]: value} : workload));
     }
 
-    const handleCalculate = () => {
-        const isValid = validateWorkloads();
+    const handleCalculate = async () => {
+    if (!validateWorkloads()) return;
 
-        if(!isValid){
-            return;
+    setIsCalculating(true);
+    setApiError('');
+
+    const payload = {
+        workloads: workloads.map(({ id, ...workload }) => ({
+            ...workload,
+            monthlyRequests: Number(workload.monthlyRequests),
+            avgInputTokens: Number(workload.avgInputTokens),
+            avgOutputTokens: Number(workload.avgOutputTokens),
+            repeatedPrefixShare: Number(workload.repeatedPrefixShare),
+            batchEligibleShare: Number(workload.batchEligibleShare),
+        })),
+    };
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/reports`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || data.error || 'Unable to calculate AI cost.');
         }
 
-        console.log('Validated Workloads:', workloads);
-        alert('Worked details validated successfully!');
+        const reportData = data.data;
+ 
+        if (!reportData?.shareToken) {
+           throw new Error('Share token was not returned.');
+        }
+
+        navigate(`/results/${reportData.shareToken}`);
+    } catch (error) {
+        setApiError(
+            error instanceof Error ? error.message : 'Something went wrong.'
+        );
+    } finally {
+        setIsCalculating(false);
     }
+};
 
   return (
     <section className="workload-section" id='analyze'>
@@ -142,6 +252,35 @@ const WorkloadForm = () => {
             <span className="section-tag">COST ANALYSIS</span>
             <h2>Tell us about your AI workload</h2>
             <p>Enter your current AI usage details to discover potential cost savings.</p>
+        </div>
+
+        <div className="ai-intake-container">
+            <h3>Describe Your AI Workload</h3>
+
+            <p>
+                   Describe your AI usage in plain English.
+                   AI will extract the workload details automatically.
+            </p>
+
+            <textarea
+                 placeholder="Example: We process 10,000 customer support requests monthly using OpenAI. Each request uses around 1,000 input tokens and 500 output tokens."
+                 value={description}
+                 onChange={(event) => setDescription(event.target.value)}
+                 maxLength={5000}
+                 rows={5}
+            />
+
+            <button
+               type="button"
+               onClick={handleParseWorkload}
+               disabled={isParsing || !description.trim()}
+            >
+            {isParsing ? 'Parsing Workload...' : '✨ Extract Workload with AI'}
+            </button>
+
+            {parseError && (
+                <p className="error-message">{parseError}</p>
+             )}
         </div>
 
         <div className="workload-container">
@@ -161,6 +300,13 @@ const WorkloadForm = () => {
                                 </button>
                             )}
                         </div>
+
+                        {workload.inferredFields?.length > 0 && (
+                            <p className="inferred-notice">
+                             AI estimated these fields: {workload.inferredFields.join(', ')}.
+                             Please review and edit if needed.
+                            </p>
+                        )}
 
                         <div className="form-grid">
                             <div className="form-group">
@@ -234,7 +380,7 @@ const WorkloadForm = () => {
                             <div className="form-group">
                                 <label>Average Output Tokens</label>
                                 <input 
-                                   type="text" 
+                                   type="number" 
                                    min="0"
                                    placeholder='e.g. 500'
                                    value={workload.avgOutputTokens}
@@ -310,9 +456,14 @@ const WorkloadForm = () => {
                 type='button'
                 className="calculate-button"
                 onClick={handleCalculate}
+                disabled={isCalculating}
             >
-                Calculate AI Cost
+                { isCalculating ? 'Calculating...' : 'Calculate AI Cost'}
             </button>
+
+            {apiError && (
+                <p className="error-message">{apiError}</p>
+            )}
         </div>
     </section>
   );
