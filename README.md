@@ -178,6 +178,12 @@ Add at least three screenshots of the deployed application:
 
 **Demo video:**
 
+<img width="1904" height="904" alt="Screenshot (1039)" src="https://github.com/user-attachments/assets/d590502e-9153-4c5d-aa24-5b38ce5df66a" />
+<img width="1894" height="902" alt="Screenshot (1040)" src="https://github.com/user-attachments/assets/24aed0be-1ccf-427c-88ec-f6b24a34137f" />
+<img width="1875" height="910" alt="Screenshot (1041)" src="https://github.com/user-attachments/assets/72cbd21d-d243-4f95-9ee4-0a149c4a349f" />
+<img width="1886" height="914" alt="Screenshot (1042)" src="https://github.com/user-attachments/assets/af2683ce-2695-4753-988c-7646af444b07" />
+
+
 ## Limitations
 
 - Model pricing and quality tiers must be verified against official provider sources.
